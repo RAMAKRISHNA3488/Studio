@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Global Styles */
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-luxury-ivory text-luxury-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom Utility Classes */
+@layer components {
+  .container-luxury {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-luxury-gold via-yellow-500 to-luxury-gold bg-clip-text text-transparent;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(212, 175, 55, 0.3),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .btn-luxury {
+    @apply px-8 py-4 bg-luxury-gold text-luxury-black font-semibold rounded-lg 
+           transition-all duration-300 hover:scale-105 hover:shadow-2xl 
+           active:scale-95 cursor-pointer;
+  }
+
+  .btn-luxury-outline {
+    @apply px-8 py-4 border-2 border-luxury-gold text-luxury-gold font-semibold 
+           rounded-lg transition-all duration-300 hover:bg-luxury-gold 
+           hover:text-luxury-black hover:scale-105 cursor-pointer;
+  }
+
+  .card-luxury {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden 
+           transition-all duration-300 hover:shadow-2xl hover:-translate-y-2;
+  }
+
+  .section-luxury {
+    @apply py-20 lg:py-32;
+  }
+
+  .heading-luxury {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-luxury-black mb-6;
+  }
+
+  .subheading-luxury {
+    @apply text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto;
+  }
+}
+
+/* Parallax Effect */
+.parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8941f;
+}
+
+/* Loading Animation */
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-pulse {
+  animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Hover Effects */
+.hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-2;
+}
+
+.hover-glow {
+  @apply transition-shadow duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)];
+}
